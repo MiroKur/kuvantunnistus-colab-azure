@@ -1,0 +1,33 @@
+<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuvantunnistus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#182e28;font:1rem/1.5 Inter,system-ui,sans-serif}
+main{max-width:38rem;margin:8vh auto;padding:2rem;background:white;border:1px solid #d3dfda;border-radius:1rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 1rem}button{background:#235e4a;color:white;border:0;padding:.8rem 1.3rem;border-radius:.5rem;font:inherit;cursor:pointer}button:disabled{opacity:.6}
+input{display:block;margin:.6rem 0 1rem;max-width:100%}img{display:block;max-width:100%;max-height:15rem;margin-bottom:1rem}img[hidden]{display:none}li{padding:.4rem 0}
+</style><main><h1>Kuvantunnistus</h1><form><label for="image">Valitse luokiteltava kuva (JPEG tai PNG, enintään 4 Mt).</label>
+<input id="image" type="file" accept="image/png,image/jpeg" required><img hidden alt="Valittu testikuva"><button>Luokittele kuva</button></form>
+<p role="status"></p><ol aria-label="Luokkien pisteet"></ol></main>
+<script>
+const form=document.querySelector('form'), input=document.querySelector('input'), preview=document.querySelector('img'), button=document.querySelector('button'), statusText=document.querySelector('[role=status]'), list=document.querySelector('ol');
+input.onchange=()=>{
+  if(preview.src) URL.revokeObjectURL(preview.src);
+  list.replaceChildren(); statusText.textContent='';
+  const file=input.files[0]; preview.hidden=true;
+  input.setCustomValidity(file && file.size>4000000 ? 'Valitse alle 4 Mt:n kuva.' : '');
+  if(file && input.validity.valid){preview.src=URL.createObjectURL(file);preview.hidden=false;}
+};
+form.onsubmit=async event=>{
+  event.preventDefault(); const file=input.files[0];
+  input.disabled=button.disabled=true;list.replaceChildren();statusText.textContent='Luokitellaan…';
+  try{
+    const response=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':file.type},body:file});
+    const data=await response.json(); if(!response.ok) throw Error(data.error);
+    for(const row of data.predictions){
+      const item=document.createElement('li');item.textContent=row.class+' · '+(row.probability*100).toLocaleString('fi-FI',{maximumFractionDigits:1})+' %';list.append(item);
+    }
+    statusText.textContent='Ennustettu luokka: '+data.predictions[0].class;
+  }catch(error){statusText.textContent='Luokittelu epäonnistui. '+error.message;}
+  finally{input.disabled=button.disabled=false;}
+};
+</script></html>

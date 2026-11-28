@@ -28,4 +28,12 @@ Parhaan validointitarkkuuden perusteella lopputestiin valitaan 30 epochin ajon `
 
 Käytettävissä on kaksi muistikirjaversiota. Repositorion [pikakoe](../colab/Urheilu_pikatesti.ipynb) jakaa käyttäjän lataamat kuvat opetukseen ja validointiin. Kaggle-versio käyttää aineiston omia jakoja. CSV-lokit eivät yksilöi käytettyä muistikirjaa, kuvalähdettä tai luokkakohtaisia kuvamääriä. Kuvajako ja ajon asetukset voidaan vahvistaa saman ajon `kuvajako.csv`- ja `args.yaml`-tiedostoista.
 
-Erillisen lopputestin tulos puuttuu. Kirjaa valitun mallin ennuste aiemmin käyttämättömälle kuvalle, kuvan oikea luokka ja mallin luokkapiste. Jos käytössä on useita testikuvia, ilmoita myös oikein luokiteltujen määrä suhteessa kaikkiin testikuviin.
+### Erilliskuvien ennusteet
+
+| Testikuva | Ennustettu luokka | Mallin antama luokkapiste |
+| --- | --- | ---: |
+| `boxing-62867_640.webp` | boxing | 88,06 % |
+| `photo-1773161009810-3625731b769f.webp` | basketball | 95,24 % |
+| `boxing-62867_640.webp` (uusinta) | boxing | 99,99 % |
+
+Colab-tulosteissa on kolme ennustetta kahdesta eri kuvasta. Sama nyrkkeilykuva sai molemmilla kerroilla luokan boxing. Yksittäisen kuvan prosentti kuvaa mallin antamaa pistettä ennustetulle luokalle. Tulosteista ei varmistu, minkä ajon painoilla kukin ennuste tehtiin.

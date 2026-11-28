@@ -1,7 +1,31 @@
-# Colab-toteutus – täydennettävä raportti
-## Opettajan esimerkki
-Kirjaa aineisto, luokat, koulutusasetukset ja toteutuneet mittarit. Lisää kuva oppimiskäyristä sekä kuvateksti. Vertaa kahta jo ajettua koetta.
-## Oma aineisto
-Kirjaa lähde, käyttöehdot, luokat sekä kuvamäärät luokittain train/val/test-jaossa. Pidä saman alkuperäiskuvan muunnelmat samassa osassa.
-## Koulutus ja tulokset
-Kirjaa malliversio, kuvakoko, epochit, testiotos ja oikein/yhteensä. Lisää esimerkkikuva, oikea luokka, ennuste ja luokkapiste. Selitä yksi virhe tai epävarma ennuste sekä rajoite. Linkitä suoritettu notebook.
+# Kuvantunnistus Google Colabissa
+
+## Opettajan esimerkki – kissat ja koirat
+
+Aineistossa oli 191 kissakuvaa ja 193 koirakuvaa. Koulutukseen käytettiin 306 kuvaa ja validointiin 78 kuvaa. Kaikissa kolmessa ajossa kuvakoko oli 64 × 64, eräkoko 16 ja laskentalaite Tesla T4.
+
+| Malli | Epochit | Paras validoinnin Top-1 | Viimeisen epochin Top-1 |
+| --- | ---: | ---: | ---: |
+| YOLOv8n-cls | 10 | 55/78 (70,51 %) | 49/78 (62,82 %) |
+| YOLOv8n-cls | 25 | 55/78 (70,51 %) | 50/78 (64,10 %) |
+| YOLOv8s-cls | 43 | 58/78 (74,36 %) | 55/78 (70,51 %) |
+
+Small-mallin paras tulos tuli epochilla 33. Se luokitteli kolme validointikuvaa enemmän oikein kuin nano parhaimmillaan. Sekä mallikoko että koulutuksen pituus vaihtuivat, joten niiden vaikutuksia ei voi erottaa tässä vertailussa. Ulkoisista kuvaesimerkeistä kissan lähikuva ja kissanpentu tunnistuivat oikein. Koiranpentu sai suurimman pisteen kissaluokalle (52,35 %).
+
+## Oma koe – koripallo ja nyrkkeily
+
+Kolmessa CSV-lokissa on yksi rivi jokaista toteutunutta epochia kohden. Top-1 kertoo, kuinka suurelle osalle validointikuvista parhaan pisteen saanut luokka oli oikea.
+
+| Epochit | Paras Top-1 | Ensimmäinen paras epoch | Top-1 lopussa | Opetushäviö lopussa | Validointihäviö lopussa |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| [10](../colab/tulokset/10_results.csv) | 93,10 % | 8 | 93,10 % | 0,349 | 0,186 |
+| [30](../colab/tulokset/30_results.csv) | 96,55 % | 9 | 91,38 % | 0,114 | 0,157 |
+| [50](../colab/tulokset/50_results.csv) | 94,83 % | 10 | 89,66 % | 0,073 | 0,275 |
+
+Parhaan validointitarkkuuden perusteella lopputestiin valitaan 30 epochin ajon `weights/best.pt`. Viimeisten epochien kohdalla 10 epochin ajo oli tarkin. Pidempi koulutus pienensi lopun opetushäviötä, mutta 50 epochin ajon lopussa validointihäviö oli suurempi ja tarkkuus alempi kuin 30 epochin ajon lopussa. Tämä sopii ylisovittamiseen.
+
+![Validoinnin tarkkuus ja häviö jokaisella epochilla kaikissa kolmessa ajossa](../colab/tulokset/validointi.svg)
+
+Käytettävissä on kaksi muistikirjaversiota. Repositorion [pikakoe](../colab/Urheilu_pikatesti.ipynb) jakaa käyttäjän lataamat kuvat opetukseen ja validointiin. Kaggle-versio käyttää aineiston omia jakoja. CSV-lokit eivät yksilöi käytettyä muistikirjaa, kuvalähdettä tai luokkakohtaisia kuvamääriä. Kuvajako ja ajon asetukset voidaan vahvistaa saman ajon `kuvajako.csv`- ja `args.yaml`-tiedostoista.
+
+Erillisen lopputestin tulos puuttuu. Kirjaa valitun mallin ennuste aiemmin käyttämättömälle kuvalle, kuvan oikea luokka ja mallin luokkapiste. Jos käytössä on useita testikuvia, ilmoita myös oikein luokiteltujen määrä suhteessa kaikkiin testikuviin.

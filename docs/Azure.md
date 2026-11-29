@@ -30,14 +30,15 @@ Ylläpitäjä kouluttaa ja julkaisee mallin Azure-käyttöoikeuksillaan. Demokä
 
 ## Testaus ja tulokset
 
-Käyttöliittymän esikatselu avasi tiedoston 009.jpg. Ensimmäinen luokitteluyritys päättyi oman palvelimen ilmoitukseen puuttuvista Prediction-asetuksista ennen Azure-kutsua. [Käynnistysohje](../README.md) asettaa julkaistun mallin kuvatiedosto-osoitteen ja kysyy avaimen piilotettuna.
+Käyttöliittymä ja oma Python-API toimivat GitHub Codespacesissa. Julkaistu Custom Vision -malli palautti molempien luokkien pisteet kolmelle selaimessa lähetetylle kuvalle 29.11.2026.
 
-| Testikuva | Oikea laji | Azuren ennuste ja luokkapiste |
-|---|---|---|
-| Uusi nyrkkeilykuva | boxing | Odottaa testiajoa |
-| Uusi koripallokuva | koripallo | Odottaa testiajoa |
+| Kuvan sisältö | Ennustettu luokka | boxing | koripallo |
+|---|---|---:|---:|
+| Nyrkkeilyottelu (001.jpg) | boxing | 99,5 % | 0,5 % |
+| Nyrkkeilyharjoitus salilla | boxing | 99,8 % | 0,2 % |
+| Koripallo-ottelu | koripallo | 2 % | 98 % |
 
-Tallenna onnistuneesta testistä käyttöliittymän tulos ja selaimen Network-näkymän `predict → Response`. Merkitse testikuvan alkuperä. Luokkapiste kuvaa kyseistä kuvaa. Testijoukon osumatarkkuus lasketaan vertaamalla kaikkia ennusteita oikeisiin luokkiin.
+Kaikissa kolmessa esimerkissä suurimman pisteen saanut luokka vastasi kuvan lajia. Koe osoittaa, että kuvan lähetys, ennustepyyntö ja vastauksen näyttäminen toimivat yhdessä. Aineistojen mahdollista päällekkäisyyttä ei ole vahvistettu. Yleistymisen arviointi edellyttää laajempaa, koulutusaineistosta erillistä testijoukkoa.
 
 ## Julkaise Azureen
 

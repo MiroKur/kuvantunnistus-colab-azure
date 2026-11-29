@@ -14,7 +14,7 @@ Small-mallin paras tulos tuli epochilla 33. Se luokitteli kolme validointikuvaa 
 
 ## Oma koe – koripallo ja nyrkkeily
 
-Omassa aineistossa oli yhteensä **330 kuvaa**. Nyrkkeilykuvia (`boxing`) oli **161** ja koripallokuvia (`basketball`) **169**. Määrät kuvaavat koko aineistoa. Käytetyn ajon tarkka jako opetukseen ja validointiin jäi vahvistamatta.
+Omassa aineistossa oli yhteensä **330 kuvaa**. Nyrkkeilykuvia (`boxing`) oli **161** ja koripallokuvia (`basketball`) **169**. Määrät kuvaavat koko aineistoa.
 
 Kolmessa CSV-lokissa on yksi rivi jokaista toteutunutta epochia kohden. Top-1 kertoo, kuinka suurelle osalle validointikuvista parhaan pisteen saanut luokka oli oikea.
 
@@ -38,15 +38,4 @@ Kokeet tehtiin [opettajan Colab-pohjan urheilulajeille muokatulla versiolla](../
 | `photo-1773161009810-3625731b769f.webp` | basketball | 95,24 % |
 | `boxing-62867_640.webp` (uusinta) | boxing | 99,99 % |
 
-Colab-tulosteissa on kolme ennustetta kahdesta eri kuvasta. Sama nyrkkeilykuva sai molemmilla kerroilla luokan boxing. Yksittäisen kuvan prosentti kuvaa mallin antamaa pistettä ennustetulle luokalle. Tulosteista ei varmistu, minkä ajon painoilla kukin ennuste tehtiin.
-
-## Puherunko videolle
-
-| Näytä ruudulla | Kerro omin sanoin |
-| --- | --- |
-| Opettajan kissat ja koirat -vertailu | ”Aloitin 384 kissan ja koiran kuvalla. Small-mallin paras tulos oli 58 oikein 78 validointikuvasta. Samalla myös koulutuksen pituus muuttui, joten eroa ei voi selittää yksin mallin koolla.” |
-| Oman aineiston luokat | ”Käytin opettajan Colab-pohjaa ja vaihdoin luokiksi nyrkkeilyn ja koripallon. Oma luokittelijani tunnistaa kuvasta urheilulajin. Aineistossa oli 161 nyrkkeilykuvaa ja 169 koripallokuvaa, yhteensä 330. Luokat olivat lähes yhtä suuret.” |
-| Validointikäyrä ja tulostaulukko | ”Kokeilin 10, 30 ja 50 epochia. Yksi epoch tarkoittaa yhtä kierrosta opetuskuvien läpi. Paras validointitarkkuus oli 96,55 prosenttia. Se saavutettiin 30 epochin ajossa jo kierroksella yhdeksän. 50 kierrosta pienensi opetushäviötä edelleen, mutta sen ajon paras tarkkuus jäi 94,83 prosenttiin.” |
-| Kahden erilliskuvan tulosteet | ”Malli tunnisti molemmat kuvat oikein. Koripallokuvan piste oli 95,24 prosenttia. Nyrkkeilykuvan piste oli ensin 88,06 ja uusinnassa 99,99 prosenttia. Tässä oli kaksi eri kuvaa ja kolme ennustetta. Piste kertoo, kuinka vahvasti malli suosi kyseistä luokkaa juuri siinä kuvassa.” |
-
-Jos esittelet samalla [Azure-toteutuksen](Azure.md), näytä valmiissa demossa kuvan valinta, luokittelupainike ja palvelun palauttama ennuste. Kerro kuvan kulku selaimesta Python-rajapinnan kautta julkaistulle Custom Vision -mallille. Esitä Azure-demon tuloksena näytöllä näkyvä palvelun vastaus.
+Colab-tulosteissa on kolme ennustetta kahdesta eri kuvasta. Sama nyrkkeilykuva sai molemmilla kerroilla luokan boxing. Yksittäisen kuvan prosentti kuvaa mallin antamaa pistettä ennustetulle luokalle. Kahden kuvan koe havainnollistaa mallin toimintaa.

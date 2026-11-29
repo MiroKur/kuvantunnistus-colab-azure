@@ -1,16 +1,19 @@
 # Koripallo vai nyrkkeily?
 
-Kaksi kuvien luokittelutoteutusta: YOLOv8 Google Colabissa ja julkaistu Azure Custom Vision -malli. Selain lähettää kuvan omalle Python-rajapinnalle, joka palauttaa luokat ja niiden pisteet.
+Sovellus tunnistaa kuvasta koripallon tai nyrkkeilyn ja näyttää molempien luokkien pisteet. Selainkäyttöliittymä ja Python-rajapinta toimivat GitHub Codespacesissa. Ennusteen laskee Azuressa julkaistu Custom Vision -malli `urheilulajit_v1`.
 
-## Käynnistä demo Codespacessa
+Google Colabissa toteutettu YOLOv8-luokittelija käyttää 330 kuvan lähtöaineistoa. Kolmessa kokeessa verrattiin koulutuksen pituuden vaikutusta. Paras validointitarkkuus oli 96,55 %.
 
-1. Pysäytä portissa 8000 käynnissä oleva Python-palvelin sen omassa terminaalissa painamalla Ctrl+C.
-2. Aja repon juuressa `git pull --ff-only && python demo.py`.
-3. Liitä pyydettäessä Prediction-resurssin avain ja valitse sitten sovellukselle demosalasana. Molemmat syötteet ovat piilotettuja. Käynnistin käyttää urheilulajit_v1-mallin kuvatiedosto-osoitetta.
-4. Avaa **Ports → 8000 → Open in Browser**. Kirjaudu käyttäjällä **miro** ja valitsemallasi salasanalla. Valitse JPEG- tai PNG-kuva ja paina **Luokittele kuva**.
+## Käynnistys Codespacesissa
 
-## Raportit
+1. Avaa repositorio Codespacesissa ja suorita projektin juuressa `python demo.py`.
+2. Anna mallin Prediction-resurssin avain ja valitse sovellukselle salasana. Käynnistin lukee molemmat piilotettuina syötteinä.
+3. Avaa **Ports → 8000 → Open in Browser** ja kirjaudu tunnuksella `miro` ja valitsemallasi salasanalla.
+4. Valitse JPEG- tai PNG-kuva (enintään 4 Mt) ja paina **Luokittele kuva**.
 
-- [Colab – aineisto, epochit, vertailu ja testikuvat](docs/Colab.md)
-- [Azure – julkaistu malli, oma API, käyttöoikeudet ja kustannukset](docs/Azure.md)
-- [Käyttöliittymän ja API:n julkaisu Azure App Serviceen](docs/Azure.md#julkaise-azureen)
+## Dokumentaatio
+
+- [Colab-kokeet, aineistot ja tulokset](docs/Colab.md)
+- [Muistikirjat ja koulutuslokit](colab/README.md)
+- [Azure-malli, rajapinta ja sovellustestit](docs/Azure.md)
+- [Kehitysidea tuotantokäyttöön – Azure App Service](docs/Azure.md#tuotantokäytön-kehitysidea)

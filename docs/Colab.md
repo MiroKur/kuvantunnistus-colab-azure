@@ -24,11 +24,11 @@ Kolmessa CSV-lokissa on yksi rivi jokaista toteutunutta epochia kohden. Top-1 ke
 | [30](../colab/tulokset/30_results.csv) | 96,55 % | 9 | 91,38 % | 0,114 | 0,157 |
 | [50](../colab/tulokset/50_results.csv) | 94,83 % | 10 | 89,66 % | 0,073 | 0,275 |
 
-Parhaan validointitarkkuuden perusteella lopputestiin valitaan 30 epochin ajon `weights/best.pt`. Viimeisten epochien kohdalla 10 epochin ajo oli tarkin. Pidempi koulutus pienensi lopun opetushäviötä, mutta 50 epochin ajon lopussa validointihäviö oli suurempi ja tarkkuus alempi kuin 30 epochin ajon lopussa. Tämä sopii ylisovittamiseen.
+Paras validointitarkkuus saavutettiin 30 epochin ajossa. Viimeisten epochien kohdalla 10 epochin ajo oli tarkin. Pidempi koulutus pienensi lopun opetushäviötä, mutta 50 epochin ajon lopussa validointihäviö oli suurempi ja tarkkuus alempi kuin 30 epochin ajon lopussa. Tämä sopii ylisovittamiseen.
 
 ![Validoinnin tarkkuus ja häviö jokaisella epochilla kaikissa kolmessa ajossa](../colab/tulokset/validointi.svg)
 
-Käytettävissä on kaksi muistikirjaversiota. Repositorion [pikakoe](../colab/Urheilu_pikatesti.ipynb) jakaa käyttäjän lataamat kuvat opetukseen ja validointiin. Kaggle-versio käyttää aineiston omia jakoja. CSV-lokit eivät yksilöi käytettyä muistikirjaa, kuvalähdettä tai toteutunutta jakoa opetukseen ja validointiin. Kuvajako ja ajon asetukset voidaan vahvistaa saman ajon `kuvajako.csv`- ja `args.yaml`-tiedostoista.
+Kokeet tehtiin [opettajan Colab-pohjan urheilulajeille muokatulla versiolla](../colab/Opettajan_pohja_urheilulajit.ipynb). Neljä koodisolua on jäljennetty käytetyn muistikirjan kuvakaappauksista. Kuvat ladattiin Colabiin luokittain. Kansion nimi antoi kuvalle luokan. Koulutussolussa ladattiin `yolov8n-cls.pt` ja kuvakooksi asetettiin 64 × 64. Kuvakaappauksessa näkyy `epochs=10`. Tulostiedostoissa ovat lisäksi 30 ja 50 epochin ajot. Viimeinen solu kutsuu muistissa olevaa mallia uudella kuvalla ja tulostaa suurimman pisteen saaneen luokan.
 
 ### Erilliskuvien ennusteet
 
@@ -45,7 +45,7 @@ Colab-tulosteissa on kolme ennustetta kahdesta eri kuvasta. Sama nyrkkeilykuva s
 | Näytä ruudulla | Kerro omin sanoin |
 | --- | --- |
 | Opettajan kissat ja koirat -vertailu | ”Aloitin 384 kissan ja koiran kuvalla. Small-mallin paras tulos oli 58 oikein 78 validointikuvasta. Samalla myös koulutuksen pituus muuttui, joten eroa ei voi selittää yksin mallin koolla.” |
-| Oman aineiston luokat | ”Oma luokittelijani tunnistaa kuvasta urheilulajin. Aineistossa oli 161 nyrkkeilykuvaa ja 169 koripallokuvaa, yhteensä 330. Luokat olivat lähes yhtä suuret.” |
+| Oman aineiston luokat | ”Käytin opettajan Colab-pohjaa ja vaihdoin luokiksi nyrkkeilyn ja koripallon. Oma luokittelijani tunnistaa kuvasta urheilulajin. Aineistossa oli 161 nyrkkeilykuvaa ja 169 koripallokuvaa, yhteensä 330. Luokat olivat lähes yhtä suuret.” |
 | Validointikäyrä ja tulostaulukko | ”Kokeilin 10, 30 ja 50 epochia. Yksi epoch tarkoittaa yhtä kierrosta opetuskuvien läpi. Paras validointitarkkuus oli 96,55 prosenttia. Se saavutettiin 30 epochin ajossa jo kierroksella yhdeksän. 50 kierrosta pienensi opetushäviötä edelleen, mutta sen ajon paras tarkkuus jäi 94,83 prosenttiin.” |
 | Kahden erilliskuvan tulosteet | ”Malli tunnisti molemmat kuvat oikein. Koripallokuvan piste oli 95,24 prosenttia. Nyrkkeilykuvan piste oli ensin 88,06 ja uusinnassa 99,99 prosenttia. Tässä oli kaksi eri kuvaa ja kolme ennustetta. Piste kertoo, kuinka vahvasti malli suosi kyseistä luokkaa juuri siinä kuvassa.” |
 

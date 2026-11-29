@@ -4,4 +4,4 @@
 - [Urheilulajien pikakoe](Urheilu_pikatesti.ipynb) on vaihtoehtoinen muistikirja, joka automatisoi aineiston jaon, kolmen koulutusajon vertailun ja tulosten viennin.
 - [Tuloshakemistossa](tulokset/) ovat raportoitujen 10, 30 ja 50 epochin ajon CSV-lokit ja validointikäyrät.
 
-[Kokeiden asetukset, tulokset ja tulkinta](../docs/Colab.md)
+[Kokeiden asetukset, tulokset ja tulkinta](Colab.md)

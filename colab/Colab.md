@@ -20,15 +20,15 @@ Kolmessa CSV-lokissa on yksi rivi jokaista toteutunutta epochia kohden. Top-1 ke
 
 | Epochit | Paras Top-1 | Ensimmäinen paras epoch | Top-1 lopussa | Opetushäviö lopussa | Validointihäviö lopussa |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| [10](../colab/tulokset/10_results.csv) | 93,10 % | 8 | 93,10 % | 0,349 | 0,186 |
-| [30](../colab/tulokset/30_results.csv) | 96,55 % | 9 | 91,38 % | 0,114 | 0,157 |
-| [50](../colab/tulokset/50_results.csv) | 94,83 % | 10 | 89,66 % | 0,073 | 0,275 |
+| [10](tulokset/10_results.csv) | 93,10 % | 8 | 93,10 % | 0,349 | 0,186 |
+| [30](tulokset/30_results.csv) | 96,55 % | 9 | 91,38 % | 0,114 | 0,157 |
+| [50](tulokset/50_results.csv) | 94,83 % | 10 | 89,66 % | 0,073 | 0,275 |
 
 Paras validointitarkkuus saavutettiin 30 epochin ajossa. Viimeisten epochien kohdalla 10 epochin ajo oli tarkin. Pidempi koulutus pienensi lopun opetushäviötä, mutta 50 epochin ajon lopussa validointihäviö oli suurempi ja tarkkuus alempi kuin 30 epochin ajon lopussa. Tämä sopii ylisovittamiseen.
 
-![Validoinnin tarkkuus ja häviö jokaisella epochilla kaikissa kolmessa ajossa](../colab/tulokset/validointi.svg)
+![Validoinnin tarkkuus ja häviö jokaisella epochilla kaikissa kolmessa ajossa](tulokset/validointi.svg)
 
-Kokeet tehtiin [opettajan Colab-pohjan urheilulajeille muokatulla versiolla](../colab/Opettajan_pohja_urheilulajit.ipynb). Neljä koodisolua on jäljennetty käytetyn muistikirjan kuvakaappauksista. Kuvat ladattiin Colabiin luokittain. Kansion nimi antoi kuvalle luokan. Koulutussolussa ladattiin `yolov8n-cls.pt` ja kuvakooksi asetettiin 64 × 64. Kuvakaappauksessa näkyy `epochs=10`. Tulostiedostoissa ovat lisäksi 30 ja 50 epochin ajot. Viimeinen solu kutsuu muistissa olevaa mallia uudella kuvalla ja tulostaa suurimman pisteen saaneen luokan.
+Kokeet tehtiin [opettajan Colab-pohjan urheilulajeille muokatulla versiolla](Opettajan_pohja_urheilulajit.ipynb). Neljä koodisolua on jäljennetty käytetyn muistikirjan kuvakaappauksista. Kuvat ladattiin Colabiin luokittain. Kansion nimi antoi kuvalle luokan. Koulutussolussa ladattiin `yolov8n-cls.pt` ja kuvakooksi asetettiin 64 × 64. Kuvakaappauksessa näkyy `epochs=10`. Tulostiedostoissa ovat lisäksi 30 ja 50 epochin ajot. Viimeinen solu kutsuu muistissa olevaa mallia uudella kuvalla ja tulostaa suurimman pisteen saaneen luokan.
 
 ### Erilliskuvien ennusteet
 

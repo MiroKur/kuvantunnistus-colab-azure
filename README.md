@@ -13,7 +13,7 @@ Google Colabissa toteutettu YOLOv8-luokittelija käyttää 330 kuvan lähtöaine
 
 ## Dokumentaatio
 
-- [Colab-kokeet, aineistot ja tulokset](docs/Colab.md)
+- [Colab-kokeet, aineistot ja tulokset](colab/Colab.md)
 - [Muistikirjat ja koulutuslokit](colab/README.md)
-- [Azure-malli, rajapinta ja sovellustestit](docs/Azure.md)
-- [Kehitysidea tuotantokäyttöön – Azure App Service](docs/Azure.md#tuotantokäytön-kehitysidea)
+- [Azure-malli, rajapinta ja sovellustestit](azure/README.md)
+- [Kehitysidea tuotantokäyttöön – Azure App Service](azure/README.md#tuotantokäytön-kehitysidea)

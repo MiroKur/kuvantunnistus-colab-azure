@@ -10,11 +10,11 @@ Sovelluksen käyttöliittymä avautui selaimessa. Custom Vision -projektiin `urh
 | Koripallo (Colabissa basketball, Azuressa `koripallo`) | 169 | 169 |
 | Yhteensä | 330 | 285 |
 
-Nyrkkeilykuvia näkyi Azuressa 45 vähemmän kuin lähtöaineistossa. Eron syy on avoin. Koulutukseen päätyvän iteraation määrät tarkistetaan ennen tulosten vertailua. Koulutusmittarit, julkaistun mallin ensimmäinen ennuste, App Service -julkaisu ja toteutunut kustannus odottavat vahvistusta.
+Nyrkkeilykuvia näkyi tuonnin jälkeen 45 vähemmän kuin Colabin lähtöaineistossa. Eron syy on avoin.
 
-## Koulutus ja julkaisu
+## Julkaistu malli
 
-Valitse **Train → Quick Training**. Tallenna **Performance**-näkymästä iteraatio, precision, recall ja käytetty kynnysarvo. Precision kuvaa esimerkiksi sitä, kuinka suuri osa nyrkkeilyksi ennustetuista kuvista oli nyrkkeilyä. Recall kertoo, kuinka suuri osa todellisista nyrkkeilykuvista tunnistettiin. Valitse **Publish**, anna julkaisunimi ja valitse Prediction-resurssi. Avaa julkaistun iteraation **Prediction URL** ja käytä kuvatiedostolle tarkoitettua osoitetta. [Microsoftin Prediction API -ohje](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/use-prediction-api)
+Custom Visionin Performance-näkymä vahvisti, että **Iteration 1** koulutettiin General [A2] -domainilla ja julkaistiin nimellä **urheilulajit_v1**. Näkymän todennäköisyyskynnys oli 50 %. Precision-, recall- ja AP-arvot kirjataan esteettömästä Performance-näkymästä. Julkaisuikkunan kuvassa osa mittareista jää peittoon.
 
 ## API, käyttöliittymä ja käyttäjähallinta
 
@@ -28,26 +28,24 @@ Käyttäjä valitsee JPEG- tai PNG-kuvan selaimessa. Käyttöliittymä lähettä
 
 Ylläpitäjä kouluttaa ja julkaisee mallin Azure-käyttöoikeuksillaan. Demokäyttäjä saa pyytää ennusteita. Palvelin lukee avaimen ympäristömuuttujasta. Videolla voi näyttää asetusten nimet ja onnistuneen JSON-vastauksen. Avaimen vaihto tehdään ottamalla Prediction-resurssin toinen avain käyttöön, testaamalla ennuste ja uusimalla vanha avain.
 
-## Ennusteen testaus
+## Testaus ja tulokset
 
-Kun käyttöliittymä on jo käynnistetty Codespacesissa, paina palvelimen Bash-terminaalissa Ctrl+C. Aja seuraavat rivit yksitellen samassa terminaalissa, jotta demotunnukset säilyvät.
+Käyttöliittymän esikatselu avasi tiedoston 009.jpg. Ensimmäinen luokitteluyritys päättyi oman palvelimen ilmoitukseen puuttuvista Prediction-asetuksista ennen Azure-kutsua. [Käynnistysohje](../README.md) asettaa julkaistun mallin kuvatiedosto-osoitteen ja kysyy avaimen piilotettuna.
 
-```bash
-read -rp "Prediction URL (image file): " PREDICTION_URL
-read -rsp "Prediction-Key: " PREDICTION_KEY
-export PREDICTION_URL PREDICTION_KEY
-python app.py
-```
+| Testikuva | Oikea laji | Azuren ennuste ja luokkapiste |
+|---|---|---|
+| Uusi nyrkkeilykuva | boxing | Odottaa testiajoa |
+| Uusi koripallokuva | koripallo | Odottaa testiajoa |
 
-Avaa portti 8000 ja kokeile vähintään yhtä uutta kuvaa kummastakin lajista. Kirjaa kuvien alkuperä ja varmista, että ne jäivät kummankin järjestelmän koulutuksen ulkopuolelle. Yksittäisen ennusteen pistemäärä ja testijoukon osumatarkkuus ovat eri mittareita.
+Tallenna onnistuneesta testistä käyttöliittymän tulos ja selaimen Network-näkymän `predict → Response`. Merkitse testikuvan alkuperä. Luokkapiste kuvaa kyseistä kuvaa. Testijoukon osumatarkkuus lasketaan vertaamalla kaikkia ennusteita oikeisiin luokkiin.
 
-| Testikuva | Oikea luokka | Colab-ennuste | Azure-ennuste ja piste |
-|---|---|---|---|
-| Nyrkkeilykuva | boxing | Täydennetään | Täydennetään |
-| Koripallokuva | koripallo | Täydennetään | Täydennetään |
+## Julkaise Azureen
 
-## Pilvijulkaisu, kustannukset ja videon näyttö
+1. Luo Azure-portaalissa Web App. Valitse Code, Linux, Python 3.12 ja harjoituksen resurssiryhmä. Tarkista App Service Planin erillinen hinta ja valitse F1 jos tarjolla. Jos tarjolla on ainoastaan maksullisia tasoja, tarkista arvio ennen luontia.
+2. Aseta App Servicen Environment variables -näkymässä PREDICTION_URL, PREDICTION_KEY, DEMO_USER ja DEMO_PASSWORD. Kytke HTTPS Only päälle. Käytä ennustamiseen vain Prediction-avainta. Sovellus vaatii demotunnuksen sekä sivulle että API:lle.
+3. General settings → Startup Command: `gunicorn --bind 0.0.0.0:8000 app:app`. Tallenna. Avaa VS Codessa projektin juurikansio, kirjaudu Azure-laajennukseen ja käytä komentoa Azure App Service: Deploy to Web App. Valitse juuri luotu tyhjä sovellus. requirements.txt ja app.py tulevat julkaisun juureen. Tarkista Log stream, jos käynnistys epäonnistuu.
+4. Avaa sovelluksen HTTPS-osoite yksityisessä selainikkunassa. Varmista kirjautumisvaatimus. Testaa kummankin luokan itsenäisellä testikuvalla. Tarkista selaimen Network-näkymästä predict-pyynnön JSON-vastaus. Tallenna oikeat tulokset raporttiin.
+5. Katso Cost Management → Cost analysis oikealla tilauksella ja rajaa resurssiryhmään. Kirjaa ajankohta, hintatasot ja näkyvä kustannus. Seuraa myös App Service Plania. Säilytä demo arvioinnin ajan sovitusti ja päätä sen jälkeen resurssien poistosta.
 
-App Service -julkaisun vaiheet ovat [projektin käynnistysohjeessa](../README.md#julkaise-azureen). Täysin Azureen julkaistu toteutus varmennetaan avaamalla App Servicen HTTPS-osoite ja luokittelemalla siellä testikuva. Kirjaa Training- ja Prediction-resurssien hintatasot, App Service Planin hintataso sekä Cost Management → Cost analysis -näkymän summa, aikaväli ja tarkasteluhetki.
 
-Videolla näytä ensin tagimäärät ja Performance-tulokset. Avaa sen jälkeen oma käyttöliittymä ja luokittele uudet kuvat. Näytä selaimen Network-näkymästä **api/predict → Response**. Lopuksi näytä palvelun sijainti ja kustannukset. Lisää raporttiin kuvat toteutuneista vaiheista.
+App Service -julkaisua ja toteutunutta kustannusta ei ole vielä vahvistettu. Videossa palvelun sijainti ja kustannukset kirjataan esittelyhetken tilanteen mukaan.
